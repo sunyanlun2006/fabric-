@@ -1,0 +1,63 @@
+while True:
+    time.sleep(5)
+    print("-------------大循环开始-------------")
+    try:
+        wait.until(EC.presence_of_element_located((By.XPATH, '//button[@title="Restart the kernel and run all cells"]'))).click()
+        wait.until(EC.visibility_of_element_located((By.XPATH, '//div[text()="Restart"]'))).click()
+    except:
+        print("-------------大循环结束-------------")
+        break
+        
+    noTimeoutException=1
+    time.sleep(5)
+
+    # 设置循环标志
+    found = False
+    
+    # 开始循环，每5秒检测一次
+    while not found:
+        try:
+            # 尝试查找包含特定文本的元素
+            element = driver.find_element(By.XPATH, "//*[contains(text(), 'SystemExit')]")
+            #print(element)
+            found = True  # 如果找到元素，设置标志为 True
+            print("完成")
+        except:
+            # 如果未找到元素，跳过并等待5秒
+            #print("Element not found, waiting for 5 seconds.")
+            time.sleep(5)
+        try:
+            # 尝试查找包含特定文本的元素
+            element = driver.find_element(By.XPATH, "//*[contains(text(), 'TimeoutException')]")
+            #print(element)
+            found = True  # 如果找到元素，设置标志为 True
+            print("完成")
+        except:
+            # 如果未找到元素，跳过并等待5秒
+            #print("Element not found, waiting for 5 seconds.")
+            pass
+        try:
+            # 尝试查找包含特定文本的元素
+            element = driver.find_element(By.XPATH, "//*[contains(text(), 'NoSuchWindowException')]")
+            #print(element)
+            found = True  # 如果找到元素，设置标志为 True
+            print("完成")
+        except:
+            # 如果未找到元素，跳过并等待5秒
+            #print("Element not found, waiting for 5 seconds.")
+            pass
+        try:
+            # 尝试查找包含特定文本的元素
+            element = driver.find_element(By.XPATH, "//*[contains(text(), 'InvalidSessionIdException')]")
+            #print(element)
+            found = True  # 如果找到元素，设置标志为 True
+            print("完成")
+        except:
+            # 如果未找到元素，跳过并等待5秒
+            #print("Element not found, waiting for 5 seconds.")
+            pass
+
+
+    
+    print("-------------大循环结束-------------")
+        
